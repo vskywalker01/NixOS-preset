@@ -15,7 +15,7 @@
         imports = [
             ../applications 
             ../desktop
-            inputs.nvf.homeManagerModules.nvf
+            inputs.nvf.homeModules.nvf
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
         ];
         config = {

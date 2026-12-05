@@ -8,7 +8,7 @@ let
         url = "https://github.com/LykosAI/StabilityMatrix/releases/download/v${version}/${pname}-linux-x64.zip";
         hash = "sha256-GR7+pJhROScP8RoggMU9Pk+2mI7j2t4LeIdVOHqScqg=";
     };
-    appimageContents = pkgs.appimageTools.extractType2 {
+    appimageContents = pkgs.appimageTools.extract {
         inherit pname version;
         src = "${src}/${pname}.AppImage";
     };

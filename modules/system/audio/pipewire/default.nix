@@ -7,7 +7,6 @@
             alsa.enable = lib.mkDefault true;
             alsa.support32Bit = lib.mkDefault true;
             pulse.enable = lib.mkDefault true;
-            jack.enable = true;
             extraConfig.pipewire = {
                 "10-clock-rate" = {
                     "context.properties" = {

@@ -10,7 +10,7 @@ let
         if [ "$AC_STATUS" = "1" ]; then
           exec ${pkgs.ryzenadj}/bin/ryzenadj -f 85
         else
-          exec ${pkgs.ryzenadj}/bin/ryzenadj -f 60
+          exec ${pkgs.ryzenadj}/bin/ryzenadj -f 50
         fi
       '';
     
@@ -29,15 +29,13 @@ in {
     };
     imports = [
         ./asusd
-        inputs.cardwire.nixosModules.default
+        #inputs.cardwire.nixosModules.default
     ];
     
     config = lib.mkIf (config.hardware.asus.FA507NU.enable) {
         # ----- Addition packages ------
         environment.systemPackages = [
             pkgs.ryzenadj
-            pkgs.supergfxctl
-            #batteryDynamic
             pkgs.lsof 
             pkgs.pciutils
         ];
@@ -101,9 +99,8 @@ in {
         #Sets the correct PCI ID for the AMD GPU
         services.supergfxd.enable = false;
         
-        services.cardwire = {
+        services.cardwired = {
             enable = true;
-            package = unstable.cardwire;
             settings = {
                 auto_apply_gpu_state = true;
                 experimental_nvidia_block = true;

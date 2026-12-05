@@ -28,7 +28,7 @@ in {
               curtime=$(date +%s)
               echo "$curtime $1" >> /tmp/autoshutdown.log
               echo "$curtime" > ${lock}
-              ${pkgs.utillinux}/bin/rtcwake -m no -s ${toString config.sleep.autoshutdown.seconds}
+              ${pkgs.util-linux}/bin/rtcwake -m no -s ${toString config.sleep.autoshutdown.seconds}
             '';
             serviceConfig.Type = "simple";
         };
@@ -43,7 +43,7 @@ in {
               if [ $(($curtime - $sustime)) -ge ${toString config.sleep.autoshutdown.seconds} ] ; then
                 systemctl ${config.sleep.autoshutdown.action};
               else
-                ${pkgs.utillinux}/bin/rtcwake -m no -s 1
+                ${pkgs.util-linux}/bin/rtcwake -m no -s 1
               fi
             '';
             serviceConfig.Type = "simple";

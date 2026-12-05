@@ -48,6 +48,8 @@ in {
         services.udisks2.enable = true;     
         hardware.opentabletdriver.enable = true;
         hardware.uinput.enable = true;
+        services.udev.enable = true;
+
         boot.kernelModules = [ "uinput" ];
         hardware.opentabletdriver.blacklistedKernelModules = [ "hid-uclogic" "wacom" ];
         security.rtkit.enable = true;

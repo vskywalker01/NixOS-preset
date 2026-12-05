@@ -1,10 +1,10 @@
 {
     description = "personal configuration for my NixOS systems";
     inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
         nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
         home-manager = {
-            url = "github:nix-community/home-manager/release-26.05";
+            url = "github:nix-community/home-manager/release-26.11";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nix-flatpak.url = "github:gmodena/nix-flatpak";
@@ -19,13 +19,13 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         lanzaboote = {
-            url = "github:nix-community/lanzaboote/v1.0.0";
+            url = "github:nix-community/lanzaboote/v1.2.0";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        cardwire = {
-            url = "github:opengamingcollective/cardwire";
-            inputs.nixpkgs.follows = "nixpkgs-unstable";
-        };
+        #cardwire = {
+        #    url = "github:opengamingcollective/cardwire";
+        #    inputs.nixpkgs.follows = "nixpkgs-unstable";
+        #};
     };
     nixConfig = {
         extra-substituters = [
@@ -38,7 +38,7 @@
             "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="    
         ];
     };
-    outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nixos-hardware,cachix,nix-minecraft,nvf,silentSDDM, lanzaboote, cardwire}: {
+    outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, home-manager, nix-flatpak, nixos-hardware,cachix,nix-minecraft,nvf,silentSDDM, lanzaboote}: {
         nixosConfigurations.skywalker-pi3 = nixpkgs.lib.nixosSystem {
             specialArgs = {
                 inherit inputs;

@@ -10,14 +10,8 @@ in {
         services.llama-cpp = {
             enable = true;
             package = unstable.llama-cpp-vulkan;
-            port = llama-port;
-            extraFlags = [
-                "--sleep-idle-seconds" 
-                "300"
-                "--models-max" 
-                "1"
-            ];
-            modelsPreset = {
+            settings.port = llama-port;
+            settings.modelsPreset = (pkgs.formats.ini { }).generate "models-preset.ini" {
                 "Ornith-1.5-9B" = {
                     hf-repo = "ornith-ai/Ornith-1.5-9B-GGUF";
                     hf-file = "Ornith-1.5-9B-Q4_K_M.gguf";
