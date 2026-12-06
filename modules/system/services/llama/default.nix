@@ -1,7 +1,6 @@
 {config, pkgs, lib, inputs, ...}:
 let 
    llama-port = 8008;
-    unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in {
     imports = [
         ./proxy.nix
@@ -9,9 +8,9 @@ in {
     config = lib.mkIf (config.applications.ai.enable) {
         services.llama-cpp = {
             enable = true;
-            package = unstable.llama-cpp-vulkan;
+            package = pkgs.llama-cpp-vulkan;
             settings.port = llama-port;
-            settings.modelsPreset = (pkgs.formats.ini { }).generate "models-preset.ini" {
+            settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
                 "Ornith-1.5-9B" = {
                     hf-repo = "ornith-ai/Ornith-1.5-9B-GGUF";
                     hf-file = "Ornith-1.5-9B-Q4_K_M.gguf";

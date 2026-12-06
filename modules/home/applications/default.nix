@@ -30,6 +30,8 @@
     ./audacity.nix
     ./shotcut.nix
     ./remmina.nix
+    ./timeshift.nix
+    ./rog-control-center.nix
   ];
     config = {
 

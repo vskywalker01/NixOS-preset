@@ -18,7 +18,7 @@
         default-timeout=5000
         margin=20,20
         padding=16
-        width=300
+        width=500
         anchor=top-right 
         max-visible=3
         '';
