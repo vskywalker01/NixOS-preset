@@ -14,7 +14,10 @@ in {
         ./hyprsunset
     ];
     config = lib.mkIf (systemConfig.programs.hyprland.enable) {
-
+        xdg.userDirs = {
+            enable = true;
+            createDirectories = true;
+        };
         #adding theme packages 
         home.packages = with pkgs; [
             whitesur-cursors  
