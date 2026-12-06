@@ -32,6 +32,7 @@
     ./remmina.nix
     ./timeshift.nix
     ./rog-control-center.nix
+    ./stabilitymatrix.nix
   ];
     config = {
 

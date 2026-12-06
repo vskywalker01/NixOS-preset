@@ -10,7 +10,7 @@ let
         if [ "$AC_STATUS" = "1" ]; then
           exec ${pkgs.ryzenadj}/bin/ryzenadj -f 85
         else
-          exec ${pkgs.ryzenadj}/bin/ryzenadj -f 50
+          exec ${pkgs.ryzenadj}/bin/ryzenadj -f 55
         fi
       '';
     

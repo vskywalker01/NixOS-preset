@@ -1,6 +1,5 @@
 {config, lib, pkgs, inputs, ...}:
 let 
-    unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
     hibernateEnvironment = {
         HIBERNATE_SECONDS = "${toString config.hibernation_after_suspend.seconds}";
         HIBERNATE_LOCK = "/var/run/autohibernate.lock";
@@ -49,7 +48,7 @@ in {
         hardware.opentabletdriver.enable = true;
         hardware.uinput.enable = true;
         services.udev.enable = true;
-
+        services.libinput.enable = true;
         boot.kernelModules = [ "uinput" ];
         hardware.opentabletdriver.blacklistedKernelModules = [ "hid-uclogic" "wacom" ];
         security.rtkit.enable = true;
@@ -66,7 +65,7 @@ in {
             pkgs.slurp
             pkgs.wl-clipboard
             pkgs.cliphist
-            unstable.waybar
+            pkgs.waybar
             pkgs.kitty
             pkgs.hyprpolkitagent
             pkgs.rofi
@@ -84,7 +83,7 @@ in {
             pkgs.hyprlock
             pkgs.xdg-desktop-portal-hyprland
             pkgs.xdg-desktop-portal-wlr
-            unstable.nwg-displays
+            pkgs.nwg-displays
             pkgs.pavucontrol
             pkgs.networkmanagerapplet
             pkgs.wlogout
@@ -92,7 +91,7 @@ in {
             pkgs.awww
             pkgs.waypaper
             pkgs.mako
-            unstable.hypridle
+            pkgs.hypridle
             pkgs.swayosd
             pkgs.libnotify
             pkgs.mission-center
@@ -106,7 +105,8 @@ in {
             pkgs.libinput
             pkgs.moonlight-qt
             pkgs.vlc
-            unstable.easyeffects
+            pkgs.easyeffects
+            pkgs.libinput
         ];  
 
         environment.pathsToLink = [ "share/thumbnailers" ];

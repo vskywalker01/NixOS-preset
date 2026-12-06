@@ -1,4 +1,5 @@
-{ config, lib, pkgs, ... }:
+{config, lib, pkgs,flake-inputs, systemConfig ? {} ,...}:
+
 
 let
     pname = "StabilityMatrix"; 
@@ -46,8 +47,8 @@ let
 
 in
     {
-    config = lib.mkIf (config.applications.ai.enable) {
-        environment.systemPackages = [
+    config = {
+        home.packages = [
             StabilityMatrix
         ];
     };

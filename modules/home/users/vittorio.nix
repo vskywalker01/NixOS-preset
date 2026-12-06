@@ -6,7 +6,7 @@
     users.users.vittorio = {
         isNormalUser = true;
         description = "vittorio";
-        extraGroups = [ "networkmanager" "wheel" "dialout" "docker" "audio" "realtime" "network" "systemd-journal"];
+        extraGroups = [ "networkmanager" "wheel" "dialout" "docker" "audio" "realtime" "network" "systemd-journal" "input"];
     };
     nix.settings.trusted-users = [ "vittorio" ];
 
