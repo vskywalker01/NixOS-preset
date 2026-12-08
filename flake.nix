@@ -195,7 +195,7 @@
                     virtualisation.virtualbox.host.enable=true;
                     virtualisation.libvirtd.enable=true;
     
-                    #applications.ai.enable = true;
+                    applications.ai.enable = true;
                     programs.hyprland.enable=true;
  
                     applications.tools.enable = true;
@@ -260,7 +260,10 @@
                         5901
                     ];
 
-                    services.open-webui.openFirewall = true;
+                    services.open-webui = {
+                        enable = true; 
+                        openFirewall = true;
+                    };
                     applications.ai.enable = true;
 
                     programs.hyprland.enable=true;

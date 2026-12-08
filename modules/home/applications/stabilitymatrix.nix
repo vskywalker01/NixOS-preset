@@ -47,7 +47,7 @@ let
 
 in
     {
-    config = {
+    config = lib.mkIf(systemConfig.applications.ai.enable){
         home.packages = [
             StabilityMatrix
         ];

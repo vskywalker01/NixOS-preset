@@ -1,11 +1,37 @@
 {config, pkgs, lib, inputs, ...}:
 let 
-   llama-port = 8008;
+    llama-port = 8008;
+    inhibitScript = pkgs.writeShellScript "llama-cpp-inhibit" ''
+        set -eu
+
+        while true; do
+            loaded_models="$(
+                curl -fsS http://localhost:${toString llama-port}/v1/models |
+                jq -r '.data[] | select(.status.value == "loaded") | .id'
+            )
+            if [[ -n "$loaded_models"]]; then
+                if ! ${pkgs.procps}/bin/pgrep -f "systemd-inhibit.llama-cpp" >/dev/null; then
+                    ${pkgs.systemd}/bin/systemd-inhibit \
+                    --what=sleep \
+                    --who="Llama-cpp" \
+                    --why="There are one or more models currently active" \
+                    ${pkgs.coreutils}/bin/sleep infinity &
+                fi
+            else
+                ${pkgs.procps}/bin/pkill -f "systemd-inhibit.llama-cpp" || true  
+            fi
+
+            sleep 300
+        done
+    '';
+
+
+
 in {
     imports = [
         ./proxy.nix
     ];
-    config = lib.mkIf (config.applications.ai.enable) {
+    config = lib.mkIf (config.services.open-webui.enable) {
         services.llama-cpp = {
             enable = true;
             package = pkgs.llama-cpp-vulkan;
@@ -58,7 +84,6 @@ in {
         #enabling open-webui for chatbots
         services.open-webui = {
             host = "0.0.0.0";
-            enable = true;
             environment = {
                 ENABLE_OLLAMA_API="false";
 
@@ -71,57 +96,18 @@ in {
                 ENABLE_WEB_SEARCH = "False";
             };
         };
-        systemd.user.services.llama-cpp-unload = {
-            description = "Unload all llama.cpp models on logout";
 
-            serviceConfig = {
-                Type = "oneshot";
-
-                ExecStart = pkgs.writeShellScript "llama-cpp-unload" ''
-                    set -u
-                    LLAMA_URL="http://127.0.0.1:${toString llama-port}"
-    
-                    models=$(
-                        ${pkgs.curl}/bin/curl -fsS "$LLAMA_URL/models" |
-                        ${pkgs.jq}/bin/jq -r '
-                        .data[]
-                        | select(
-                            .status.value == "loaded" or
-                            .status.value == "sleeping"
-                        )
-                        | .id
-                        '
-                    ) || exit 0
-
-                    [ -n "$models" ] || exit 0
-
-                    while IFS= read -r model; do
-                        [ -n "$model" ] || continue
-
-                        echo "Unloading llama.cpp model: $model"
-
-                        ${pkgs.curl}/bin/curl -fsS \
-                        -X POST \
-                        -H "Content-Type: application/json" \
-                        -d "$(${pkgs.jq}/bin/jq -n --arg model "$model" \
-                            '{model: $model}')" \
-                            "$LLAMA_URL/models/unload" \
-                        >/dev/null || true
-
-                    done <<< "$models"
-                '';
-            };
-            wantedBy = [ "exit.target" ];
+        systemd.services.llama-cpp-inhibit = {
+              description = "Llama-cpp sleep inhibitor";
+              wantedBy = [ "llama-cpp.service" ];
+              after = [
+                    "llama-cpp.service"
+              ];
+              serviceConfig = {
+                    User = "root";
+                    ExecStart = inhibitScript;
+                    Restart = "always";
+              };
         };
-        #automatic unload of ollama models before the logout. 
-        #This service fixes problems encoutered with supergfxctl during the logout process for changing GPU profile
-        #systemd.user.services.ollama-unload = {
-        #    description = "Unload Ollama models on logout";
-        #    serviceConfig = {
-        #        Type = "oneshot";
-        #        ExecStart = "${pkgs.bash}/bin/bash -c '${pkgs.ollama}/bin/ollama ps | awk \"NR>1 {print \\$1}\" | xargs -r ${pkgs.ollama}/bin/ollama stop'";
-        #    };
-        #    wantedBy = [ "exit.target" ];
-        #};
     };
 }
