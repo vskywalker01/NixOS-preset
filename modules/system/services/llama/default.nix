@@ -6,22 +6,22 @@ let
 
         while true; do
             loaded_models="$(
-                curl -fsS http://localhost:${toString llama-port}/v1/models |
-                jq -r '.data[] | select(.status.value == "loaded") | .id'
-            )
-            if [[ -n "$loaded_models"]]; then
-                if ! ${pkgs.procps}/bin/pgrep -f "systemd-inhibit.llama-cpp" >/dev/null; then
+                ${pkgs.curl}/bin/curl -fsS http://localhost:${toString llama-port}/v1/models |
+                ${pkgs.jq}/bin/jq -r '.data[] | select(.status.value == "loaded") | .id'
+            )"
+            if [[ -n "$loaded_models" ]]; then
+                if ! ${pkgs.procps}/bin/pgrep -f "systemd-inhibit.*llama-cpp" >/dev/null; then
                     ${pkgs.systemd}/bin/systemd-inhibit \
                     --what=sleep \
-                    --who="Llama-cpp" \
+                    --who="llama-cpp" \
                     --why="There are one or more models currently active" \
                     ${pkgs.coreutils}/bin/sleep infinity &
                 fi
             else
-                ${pkgs.procps}/bin/pkill -f "systemd-inhibit.llama-cpp" || true  
+                ${pkgs.procps}/bin/pkill -f "systemd-inhibit.*llama-cpp" || true  
             fi
 
-            sleep 300
+            sleep 60
         done
     '';
 
@@ -36,6 +36,7 @@ in {
             enable = true;
             package = pkgs.llama-cpp-vulkan;
             settings.port = llama-port;
+            settings.sleep-idle-seconds = 300;
             settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
                 "Ornith-1.5-9B" = {
                     hf-repo = "ornith-ai/Ornith-1.5-9B-GGUF";

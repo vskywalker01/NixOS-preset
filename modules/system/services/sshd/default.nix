@@ -16,7 +16,7 @@ let
                 ${pkgs.procps}/bin/pkill -f "systemd-inhibit.*SSH" || true
             fi
 
-            sleep 240
+            sleep 60
         done
     '';
 
