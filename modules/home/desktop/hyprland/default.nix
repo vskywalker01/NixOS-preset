@@ -1,4 +1,4 @@
-{config, lib, pkgs, systemConfig ? {} , ...}:
+{config, lib, pkgs, systemConfig ? {},...}:
 let
     lua = lib.generators.mkLuaInline; 
 in {
@@ -117,8 +117,24 @@ in {
             @define-color textSuccess ${config.theme.colors.textSuccess};
             @define-color accent ${config.theme.colors.accent};
             '';
- 
-        
+        home.activation.createWaypaperConfig =
+            lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+                config_dir="${config.xdg.configHome}/waypaper"
+                config_file="$config_dir/config.ini"
+
+                if [ ! -f "$config_file" ]; then
+                    run mkdir -p "$config_dir"
+                    run cat > "$config_file" << EOF 
+[Settings]
+language = en
+folder = ${config.xdg.dataHome}/wallpapers/
+backend = awww
+fill = Fill
+sort = name
+subfolders = True
+EOF
+                fi
+        '';
         wayland.windowManager.hyprland = {
             enable=true;
             package = null;
@@ -126,17 +142,26 @@ in {
             portalPackage = null;
             configType = "lua";
             extraConfig = ''
-                
+                local monitors = pcall(require, "monitors")
+                if not monitors then
+                    hl.monitor({output = "",mode = "preferred",position = "auto",scale = 1.0,})
+                end
+
+                local workspaces = pcall(require, "workspaces")
+                if not ok_workspaces then
+                    for i = 1, 10 do
+                        hl.workspace_rule({workspace = tostring(i),default = (i == 1),})
+                    end
+                end
+               
                 hl.env("XCURSOR_SIZE", "24")
                 hl.env("HYPRCURSOR_SIZE", "24")
                 hl.env("XCURSOR_THEME","WhiteSur-cursors")
                 hl.env("AQ_NO_MODIFIERS","1")
                 hl.env("WLR_RENDERER","vulkan")
-                require("monitors");
-                require("workspaces");
 
-                hl.config({
-                    general = {
+                    hl.config({
+                        general = {
                         gaps_in  = 2,
                         gaps_out = 8,
                         border_size = 2,

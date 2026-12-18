@@ -23,10 +23,6 @@
             url = "github:nix-community/lanzaboote/v1.2.0";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        #cardwire = {
-        #    url = "github:opengamingcollective/cardwire";
-        #    inputs.nixpkgs.follows = "nixpkgs-unstable";
-        #};
     };
     nixConfig = {
         extra-substituters = [

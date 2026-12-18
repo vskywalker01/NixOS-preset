@@ -1,4 +1,4 @@
-{config, lib, pkgs, inputs, ...}:
+{config, lib, pkgs, inputs, system, ...}:
 let 
     hibernateEnvironment = {
         HIBERNATE_SECONDS = "${toString config.hibernation_after_suspend.seconds}";
@@ -23,6 +23,9 @@ in {
         };
 
     };
+
+    imports = [
+    ];
 
     config = lib.mkIf (config.programs.hyprland.enable) {
         programs.firefox.package = pkgs.firefox-bin;
@@ -57,8 +60,7 @@ in {
         services.logind = {
             enable = true; 
         };
-
-       #required packages
+        #required packages
         environment.systemPackages = [
             pkgs.libsForQt5.qt5ct
             pkgs.grim 
@@ -102,8 +104,6 @@ in {
             pkgs.lm_sensors
             pkgs.hyprsunset
             pkgs.file-roller
-            pkgs.libinput
-            pkgs.moonlight-qt
             pkgs.vlc
             pkgs.easyeffects
             pkgs.libinput
