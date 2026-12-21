@@ -1,7 +1,5 @@
 {config, pkgs, lib, inputs, ...}:
-let 
-    server-port = 8080; 
-in {
+{
     options.services.open-webui.proxy = {
         enable = lib.mkOption {
             type = lib.types.bool; 

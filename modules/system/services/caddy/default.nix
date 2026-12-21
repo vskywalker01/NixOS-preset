@@ -5,6 +5,9 @@
             wakeonlan 
             wol 
         ];
+        systemd.services.caddy.path = with pkgs; [
+            nss.tools
+        ];
         services.caddy = {
             package = pkgs.caddy.withPlugins {
                 plugins = [
@@ -14,7 +17,7 @@
             };
             globalConfig = ''
                 order wake_on_lan before respond
-                acme_ca https://ca.home/acme/caddy/directory
+                local_certs
             '';
         };
         networking.firewall.allowedTCPPorts = [ 80 443 53 9000];

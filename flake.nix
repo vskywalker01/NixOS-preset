@@ -79,6 +79,7 @@
                     services.open-webui.proxy = {
                         enable = true; 
                         server = "192.168.1.250";
+                        port = 8080;
                         server-mac = "40:B0:76:D9:79:E1";
                         enableWol = true; 
                     };
@@ -256,10 +257,20 @@
                         5901
                     ];
                     
-                    services.llama-cpp.enable = true;
+                    services.llama-cpp = {
+                        enable = true;
+                        port = 8008;
+                    };
+
                     services.open-webui = {
                         enable = true; 
                         openFirewall = true;
+                        port = 8080;
+                        backend = {
+                            enable = true; 
+                            port = 8008;
+                            server = "127.0.0.1";
+                        };
                     };
                     applications.ai.enable = true;
 
