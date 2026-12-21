@@ -6,7 +6,7 @@ let
 
         while true; do
             loaded_models="$(
-                ${pkgs.curl}/bin/curl -fsS http://localhost:${toString llama-port}/v1/models |
+                ${pkgs.curl}/bin/curl -fsS http://localhost:${toString config.services.llama-cpp.settings.port}/v1/models |
                 ${pkgs.jq}/bin/jq -r '.data[] | select(.status.value == "loaded") | .id'
             )"
             if [[ -n "$loaded_models" ]]; then
@@ -28,14 +28,9 @@ let
 
 
 in {
-    imports = [
-        ./proxy.nix
-    ];
-    config = lib.mkIf (config.services.open-webui.enable) {
+    config = lib.mkIf (config.services.llama-cpp.enable) {
         services.llama-cpp = {
-            enable = true;
             package = pkgs.llama-cpp-vulkan;
-            settings.port = llama-port;
             settings.sleep-idle-seconds = 300;
             settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
                 "Ornith-1.5-9B" = {
@@ -71,8 +66,6 @@ in {
                     top-p = "0.95";
                     min-p = "0.0";
                     jinja = "true";
-
-                    
                 };
             };
         };
@@ -82,22 +75,7 @@ in {
                 MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
             };
         };
-        #enabling open-webui for chatbots
-        services.open-webui = {
-            host = "0.0.0.0";
-            environment = {
-                ENABLE_OLLAMA_API="false";
-
-                OPENAI_API_BASE_URL="http://127.0.0.1:${toString llama-port}/v1";
-                OPENAI_API_KEY="";
-                OPENAI_API_CONFIGS="{'0':{'enable':true,'prefix_id':'llama.cpp','connection_type':'external'}}";
-
-                ENABLE_PERSISTENT_CONFIG="false";
-                
-                ENABLE_WEB_SEARCH = "False";
-            };
-        };
-
+        
         systemd.services.llama-cpp-inhibit = {
               description = "Llama-cpp sleep inhibitor";
               wantedBy = [ "llama-cpp.service" ];

@@ -1,7 +1,8 @@
 {config, lib, pkgs, ...}:
 {
     imports = [
-        ./llama
+        ./llama-cpp
+        ./open-webui
         ./printers
         ./samba
         ./sshd

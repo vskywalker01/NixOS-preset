@@ -2,7 +2,7 @@
 
 {
     imports = [
-        ./apps/stabilitymatrix.nix
+        #./apps/stabilitymatrix.nix
     ];
     config = {
         programs.appimage.enable = lib.mkDefault true;

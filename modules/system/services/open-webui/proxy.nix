@@ -46,7 +46,7 @@ in {
                     handle @502 {
                         wake_on_lan ${config.services.open-webui.proxy.server-mac}
                         reverse_proxy ${config.services.open-webui.proxy.server}:${toString config.services.open-webui.proxy.port} {
-                            lb_try_duration 120s
+                            lb_try_duration 60s
                         }
                     }
                 }

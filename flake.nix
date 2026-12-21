@@ -83,7 +83,7 @@
                         enableWol = true; 
                     };
                     services.minecraft-server.proxy = {
-                        enable = true; 
+                        enable = false; 
                         server = "192.168.1.250";
                         server-mac = "40:B0:76:D9:79:E1";
                         enableWol = true;
@@ -238,7 +238,7 @@
 
                     virtualisation.libvirtd.enable=true;
                     services.minecraft-server.backend = {
-                        enable = true;
+                        enable = false;
                         port = 25565; 
                         rconPort = 25575;
                         rconPass = "supersecret-password";
@@ -255,7 +255,8 @@
                         25565
                         5901
                     ];
-
+                    
+                    services.llama-cpp.enable = true;
                     services.open-webui = {
                         enable = true; 
                         openFirewall = true;

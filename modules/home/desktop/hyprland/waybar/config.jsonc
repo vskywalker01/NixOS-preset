@@ -65,7 +65,7 @@
 
     "memory": {
         "interval": 5,
-        "format": "\uefc5 {used}/{total}Gb",
+        "format": "\uefc5 {used:0.2f}/{total:0.2f}Gb",
         "max-length": 25,
         "on-click": "missioncenter",
         "class": "element"
