@@ -18,7 +18,7 @@ let
             notify-send "AsusCtl Profile automatically changed to Balanced"
 
         elif command -v powerprofilesctl >/dev/null 2>&1; then
-            powerprofilesctl set palanced
+            powerprofilesctl set balanced
             notify-send "PPD Profile automatically changed to Balanced"
         fi 
          
