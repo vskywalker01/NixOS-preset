@@ -1,4 +1,4 @@
-{config, lib, pkgs, ...}:
+{config, lib, pkgs, inputs, ...}:
 {
     options.applications.gaming.enable = lib.mkOption {
         type = lib.types.bool; 
@@ -47,4 +47,10 @@
         ./home
         ./system
     ];
+    config = {
+        environment.systemPackages = [
+            inputs.nix-alien.packages.${pkgs.system}.nix-alien
+        ];
+        programs.nix-ld.enable = true;
+    };
 }

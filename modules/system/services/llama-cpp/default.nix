@@ -33,22 +33,29 @@ in {
             package = pkgs.llama-cpp-vulkan;
             settings.sleep-idle-seconds = 300;
             settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
-                "Ornith-1.5-9B" = {
-                    hf-repo = "ornith-ai/Ornith-1.5-9B-GGUF";
-                    hf-file = "Ornith-1.5-9B-Q4_K_M.gguf";
-                    temp = "1.0";
+                "Qwen3.5-9B" = {
+                    hf-repo = "unsloth/Qwen3.5-9B-GGUF";
+                    hf-file = "Qwen3.5-9B-Q4_K_M.gguf";
                     ctx-size = "32768";
+                    flash-attn = "on";
+                    cache-type-k = "q8_0";
+                    cache-type-v = "q8_0";
 
+                    temp = "1.0";
                     repeat-penalty = "1.0";
-                    presence-penalty = "1.5";
                     top-p = "0.95";
+                    top-k = "0.80";
                     min-p = "0.0";
-                    top-k = "20";
+                    presence-penalty = "1.5";
                 };
+
                 "Qwen3.5-4B" = {
                     hf-repo = "unsloth/Qwen3.5-4B-GGUF";
-                    hf-file = "Qwen3.5-4B-Q4_K_M.gguf";
-                    ctx-size = "32768";
+                    hf-file = "Qwen3.5-4B-Q6_K.gguf";
+                    ctx-size = "131072";
+                    flash-attn = "on";
+                    cache-type-k = "q8_0";
+                    cache-type-v = "q8_0";
 
                     temp = "1.0";
                     repeat-penalty = "1.0";
@@ -60,8 +67,11 @@ in {
                 "miniCPM5-2B" = {
                     hf-repo = "openbmb/MiniCPM5-2B-GGUF";
                     hf-file = " MiniCPM5-2B-Q8_0.gguf ";
-                    ctx-size = "32768";
+                    ctx-size = "65536";
+                    flash-attn = "on";
 
+                    cache-type-k = "q8_0";
+                    cache-type-v = "q5_0";
                     temp = "1.0";
                     top-p = "0.95";
                     min-p = "0.0";
