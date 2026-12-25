@@ -40,13 +40,12 @@ in {
                     flash-attn = "on";
                     cache-type-k = "q8_0";
                     cache-type-v = "q8_0";
-
+                    n-gpu-layers = "999";
                     temp = "1.0";
                     repeat-penalty = "1.0";
                     top-p = "0.95";
                     top-k = "0.80";
                     min-p = "0.0";
-                    presence-penalty = "1.5";
                 };
 
                 "Qwen3.5-4B" = {
@@ -56,20 +55,37 @@ in {
                     flash-attn = "on";
                     cache-type-k = "q8_0";
                     cache-type-v = "q8_0";
-
+                    n-gpu-layers = "999";
                     temp = "1.0";
                     repeat-penalty = "1.0";
                     top-p = "0.95";
                     top-k = "0.80";
                     min-p = "0.0";
-                    presence-penalty = "1.5";
                 };
+                "Gemma-4-E4B" = {
+                    hf-repo = "unsloth/gemma-4-E4B-it-qat-GGUF";
+                    hf-file = "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf";
+                    ctx-size = "32768";
+                    flash-attn = "on";
+                    cache-type-k = "q8_0";
+                    cache-type-v = "q8_0";
+                    spec-type = "draft-mtp";
+                    spec-draft-n-max = "4";
+
+                    n-gpu-layers = "999";
+                    temp = "0.8";
+                    repeat-penalty = "1.0";
+                    top-p = "0.95";
+                    top-k = "40";
+                    min-p = "0.0";
+                };
+
                 "miniCPM5-2B" = {
                     hf-repo = "openbmb/MiniCPM5-2B-GGUF";
                     hf-file = " MiniCPM5-2B-Q8_0.gguf ";
                     ctx-size = "65536";
                     flash-attn = "on";
-
+                    n-gpu-layers = "999";
                     cache-type-k = "q8_0";
                     cache-type-v = "q5_0";
                     temp = "1.0";
@@ -77,6 +93,7 @@ in {
                     min-p = "0.0";
                     jinja = "true";
                 };
+
             };
         };
         systemd.services.llama-cpp = {
