@@ -65,7 +65,7 @@ in {
                 "Gemma-4-E4B" = {
                     hf-repo = "unsloth/gemma-4-E4B-it-qat-GGUF";
                     hf-file = "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf";
-                    ctx-size = "32768";
+                    ctx-size = "131072";
                     flash-attn = "on";
                     cache-type-k = "q8_0";
                     cache-type-v = "q8_0";
