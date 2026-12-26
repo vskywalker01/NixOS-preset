@@ -160,8 +160,8 @@ EOF
                 hl.env("AQ_NO_MODIFIERS","1")
                 hl.env("WLR_RENDERER","vulkan")
 
-                    hl.config({
-                        general = {
+                hl.config({
+                    general = {
                         gaps_in  = 2,
                         gaps_out = 8,
                         border_size = 2,
@@ -241,11 +241,11 @@ EOF
                 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("swayosd-client --brightness lower"),                  { locked = true, repeating = true })
                 hl.bind("XF86Launch3",hl.dsp.exec_cmd("rog-control-center"),                  { locked = false, repeating = false })
 
+                hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
+                hl.gesture({ fingers = 3, direction = "horizontal", action = "resize"})
+                hl.gesture({ fingers = 4, direction = "swipe", action = "move"})
 
-                -- hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-                -- hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-                -- hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-                -- hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
                 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
                 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 

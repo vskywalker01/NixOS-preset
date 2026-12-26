@@ -114,7 +114,7 @@ in {
         boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
         boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
         hardware.nvidia = {
-            #branch = "latest";
+            #branch = "bleeding_edge";
             package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
                 version = "620.73.04";
                 sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
@@ -132,8 +132,10 @@ in {
 
             powerManagement = {
                 enable = lib.mkDefault true;
-                finegrained = true; 
+                finegrained = true;
+                kernelSuspendNotifier = true;
             };
+            dynamicBoost.enable = true;
             modesetting.enable = lib.mkDefault true;
             nvidiaSettings = lib.mkDefault true;
 
